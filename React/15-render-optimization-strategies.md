@@ -10,6 +10,8 @@
 7. Profiling Tools
 8. Real-World Performance Budgets
 
+For a from-scratch walkthrough of fixed-height list virtualization, see [41-virtualization-from-scratch.md](41-virtualization-from-scratch.md).
+
 ---
 
 ## 1. Identifying Performance Issues
