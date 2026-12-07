@@ -1,14 +1,16 @@
 # System Design Interview Questions & Answers
 
 ## Table of Contents
-1. Photo Sharing App
-2. Real-time Chat Application
-3. E-commerce Platform
-4. Collaboration Tool
-5. Analytics Dashboard
-6. Social Media Feed
-7. Video Streaming Platform
-8. Interview Tips
+1. [Photo Sharing App](#1-photo-sharing-app-instagram-like)
+2. [Real-time Chat Application](#2-real-time-chat-application)
+3. [E-commerce Platform](#3-e-commerce-platform)
+4. [Collaboration Tool](#4-collaboration-tool-google-docs-like)
+5. [Analytics Dashboard](#5-analytics-dashboard)
+6. [Social Media Feed](#6-social-media-feed)
+7. [Video Streaming Platform](#7-video-streaming-platform)
+8. [Interview Tips](#interview-tips--strategies)
+
+For transport choices and frontend implementation details, see [Real-Time Frontend System Design](42-real-time-frontend-system-design.md).
 
 ---
 
@@ -541,6 +543,27 @@ function Awareness({ awareness }) {
 ```
 
 ---
+
+## 5. Analytics Dashboard
+
+- Define metrics, time ranges, filters, and acceptable data freshness with stakeholders.
+- Fetch aggregated data from the server; cache results by query and support loading, empty, and error states.
+- Limit the amount of chart data rendered and make tables accessible; use pagination or virtualization for large result sets.
+- Choose polling or a stream only when the required freshness justifies it.
+
+## 6. Social Media Feed
+
+- Fetch a ranked feed in cursor-based pages and retain stable item IDs for updates and navigation.
+- Support loading, retry, optimistic reactions, and scroll-position restoration.
+- Consider virtualization for long sessions so infinite loading does not make the DOM grow indefinitely.
+- For a related design exercise, see [Design Twitter](#exercise-1-design-twitter).
+
+## 7. Video Streaming Platform
+
+- Separate the browsing experience from video delivery: fetch metadata and recommendations through APIs and serve media through a CDN.
+- Use adaptive bitrate streaming and an appropriate player; account for buffering, playback errors, captions, and controls.
+- Paginate or virtualize large result lists, and defer loading thumbnails and video resources until needed.
+- For a related design exercise, see [Design Video Platform](#exercise-3-design-video-platform).
 
 ## Interview Tips & Strategies
 
